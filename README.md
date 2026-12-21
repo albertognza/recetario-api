@@ -1,0 +1,23 @@
+# recetario-api
+
+API para costear recetas con subrecetas: costo total y rendimiento, costo por porción,
+ingredientes con subrecetas expandidas y escalado a N porciones. El dinero y las cantidades
+se manejan con `Decimal`, nunca con `float`.
+
+## Requisitos
+
+- Python 3.12 o superior
+- [uv](https://docs.astral.sh/uv/)
+
+## Uso
+
+```bash
+uv sync                 # crea .venv e instala dependencias
+uv run pytest           # pruebas
+uv run ruff check .     # lint
+uv run ruff format .    # formato
+```
+
+## Estado
+
+Sprint 1 · Cimientos (21 dic 2026 a 3 ene 2027): andamiaje, modelo de datos y migraciones.
