@@ -1,0 +1,8 @@
+# Lo que no debe entrar a la imagen
+.env
+.env.*
+.git/
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
