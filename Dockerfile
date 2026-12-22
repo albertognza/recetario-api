@@ -10,6 +10,8 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --locked --no-dev --no-install-project
 
 # Después el código, que cambia más seguido
+COPY alembic.ini ./
+COPY migrations ./migrations
 COPY src ./src
 RUN uv sync --locked --no-dev
 

@@ -25,7 +25,9 @@ services:
       # 127.0.0.1: solo se abre desde tu computadora
       - "127.0.0.1:8000:8000"
     volumes:
+      # Tus archivos se ven dentro del contenedor, y las migraciones que genere quedan en tu carpeta
       - ./src:/app/src
+      - ./migrations:/app/migrations
     depends_on:
       db:
         condition: service_healthy

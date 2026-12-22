@@ -19,6 +19,15 @@ docker compose up --build    # API en http://127.0.0.1:8000/docs
 docker compose down          # apaga; los datos se conservan
 ```
 
+## Migraciones
+
+Con el stack levantado, en otra terminal:
+
+```bash
+docker compose exec api alembic upgrade head     # aplica las migraciones pendientes
+docker compose exec api alembic downgrade base   # las revierte todas
+```
+
 ## Uso
 
 ```bash
