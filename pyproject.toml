@@ -4,10 +4,14 @@ version = "0.1.0"
 description = "API de recetas: costo total, costo por porción y escalado, con subrecetas."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.168.4",
+    "uvicorn>=0.58.0",
+]
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.18.1",
     "pytest>=8",
     "ruff>=0.8",
 ]

@@ -8,6 +8,16 @@ se manejan con `Decimal`, nunca con `float`.
 
 - Python 3.12 o superior
 - [uv](https://docs.astral.sh/uv/)
+- Docker con Docker Compose
+
+## Levantar la API y la base
+
+Copia `.env.example` a `.env` y llena los tres valores. Después:
+
+```bash
+docker compose up --build    # API en http://127.0.0.1:8000/docs
+docker compose down          # apaga; los datos se conservan
+```
 
 ## Uso
 
