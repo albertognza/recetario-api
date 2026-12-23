@@ -1,0 +1,11 @@
+recipe,yield_qty,yield_unit,portions,expected_cost,type,component,qty,unit,package_price,package_qty,price_date
+espresso,56,ml,1,8.62,ingredient,coffee,18,g,479,1000,2026-12-23
+americano,336,ml,1,9.24,subrecipe,espresso,56,ml,,,
+americano,336,ml,1,9.24,ingredient,water,280,ml,44,20000,2026-12-23
+capuccino,306,ml,1,16.86,subrecipe,espresso,56,ml,,,
+capuccino,306,ml,1,16.86,ingredient,milk,250,ml,49,1500,2026-12-23
+capuccino,306,ml,1,16.86,ingredient,cinnamon,1,g,72,1000,2026-12-23
+latte,306,ml,1,16.79,subrecipe,espresso,56,ml,,,
+latte,306,ml,1,16.79,ingredient,milk,250,ml,49,1500,2026-12-23
+latte macchiato,336,ml,1,29.60,subrecipe,latte,306,ml,,,
+latte macchiato,336,ml,1,29.60,ingredient,monin syrup,30,ml,320.18,750,2026-12-23
