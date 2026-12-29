@@ -12,8 +12,7 @@ from recetario.models import Base
 logging.basicConfig()
 logging.getLogger("alembic").setLevel(logging.INFO)
 
-# Aquí se conectará el modelo de datos (Base.metadata) cuando exista. Con él,
-# "alembic revision --autogenerate" compara el modelo con la base.
+# Modelo de datos (Base.metadata)
 target_metadata = Base.metadata
 
 database_url = os.environ.get("DATABASE_URL")
