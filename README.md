@@ -37,6 +37,18 @@ uv run ruff check .     # lint
 uv run ruff format .    # formato
 ```
 
+## Pruebas con la base
+
+Usan `db_test`, una base aparte que se borra al detenerla. Sin `DATABASE_URL`, estas pruebas se
+saltan. En cmd de Windows:
+
+```bat
+docker compose up -d --wait db_test
+set "DATABASE_URL=postgresql+psycopg://ci:ci@127.0.0.1:5433/ci"
+uv run pytest
+docker compose stop db_test
+```
+
 ## Estado
 
 Sprint 1 · Cimientos (21 dic 2026 a 3 ene 2027): andamiaje, modelo de datos y migraciones.
