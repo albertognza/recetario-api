@@ -32,5 +32,26 @@ services:
       db:
         condition: service_healthy
 
+  # Base solo para pytest: no comparte nada con "db". Arranca únicamente si la pides por nombre
+  db_test:
+    image: postgres:17
+    profiles: ["test"]
+    environment:
+      # Igual que en el CI: base desechable sin datos reales, por eso no es un secreto
+      POSTGRES_USER: ci
+      POSTGRES_PASSWORD: ci
+      POSTGRES_DB: ci
+    ports:
+      # 5433 en tu computadora lleva al 5432 del contenedor
+      - "127.0.0.1:5433:5432"
+    tmpfs:
+      # Los datos viven en memoria: al detener el contenedor desaparecen
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
 volumes:
   db_data:
