@@ -6,8 +6,11 @@ from collections.abc import Iterator
 import pytest
 from alembic import command
 from alembic.config import Config
+from golden_recipes import load_golden_recipes
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session
+
+from recetario.models import Recipe
 
 
 @pytest.fixture(scope="session")
@@ -28,3 +31,9 @@ def session(engine: Engine) -> Iterator[Session]:
     with Session(engine) as session:
         yield session
         session.rollback()
+
+
+@pytest.fixture
+def golden_recipes(session: Session) -> dict[str, Recipe]:
+    """Las cinco recetas doradas ya guardadas, por nombre: golden_recipes["latte"]."""
+    return load_golden_recipes(session)
